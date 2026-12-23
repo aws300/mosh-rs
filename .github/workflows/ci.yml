@@ -63,7 +63,7 @@ jobs:
   # shards that run in parallel; the conformance shard fails if a tests/tests/*.rs file is in no shard.
   test:
     name: test (${{ matrix.shard }}, ${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (startsWith(matrix.os, 'ubuntu') && vars.RUNNER) || matrix.os }}
     strategy:
       fail-fast: false
       matrix:
